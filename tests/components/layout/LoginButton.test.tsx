@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import { LoginButton } from '../LoginButton';
+import { LoginButton } from '../../../src/components/layout/LoginButton';
 
 test('renders Sign In link with correct href and classes', () => {
   render(<LoginButton />);
