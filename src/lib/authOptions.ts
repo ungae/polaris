@@ -1,5 +1,7 @@
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
+import { adminSupabase } from "./adminSupabase";
+import crypto from "crypto";
 
 export const authOptions: NextAuthOptions = {
   providers: [
@@ -10,10 +12,42 @@ export const authOptions: NextAuthOptions = {
       },
       async authorize(credentials) {
         if (!credentials?.name?.trim()) return null;
+        
+        const name = credentials.name.trim();
+        const email = `${name.toLowerCase().replace(/\s+/g, ".")}@guest.polaris`;
+        
+        // Check if user already exists by email (to allow returning guests)
+        const { data: existingUser } = await adminSupabase
+          .from("users")
+          .select("*")
+          .eq("email", email)
+          .single();
+          
+        if (existingUser) {
+          return {
+            id: existingUser.id,
+            name: existingUser.name,
+            email: existingUser.email,
+          };
+        }
+
+        // Generate valid UUID v4
+        const newId = crypto.randomUUID();
+        
+        // Insert new user into database so foreign key constraints pass
+        const { error } = await adminSupabase
+          .from("users")
+          .insert([{ id: newId, name, email, reputation: 0 }]);
+          
+        if (error) {
+          console.error("Failed to create user in DB:", error);
+          return null;
+        }
+
         return {
-          id: Math.random().toString(36).slice(2),
-          name: credentials.name.trim(),
-          email: `${credentials.name.trim().toLowerCase().replace(/\s+/g, ".")}@guest.polaris`,
+          id: newId,
+          name,
+          email,
         };
       },
     }),
