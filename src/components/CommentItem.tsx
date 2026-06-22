@@ -18,7 +18,7 @@ export const CommentItem: React.FC<Props> = ({ comment, children }) => {
   const childComments = children ?? comment.children ?? [];
   return (
     <div className="mb-4">
-      <div className="border-l border-dashed border-white/10 pl-4">
+      <div className="border-l border-dashed border-white/10">
         <p className="font-medium" aria-label={`author: ${comment.author}`}>
           {comment.author}
         </p>

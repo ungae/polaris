@@ -22,7 +22,7 @@ No test failures were observed.
 
 **Concerns / observations**
 - The comment submission form uses a placeholder author (`anonymous`). Integration with real authentication should replace this placeholder.
-- No `comments` table currently exists in `DATABASE_SCHEMA.sql`; a migration will be needed before production use.
+- The `comments` table has been added to `DATABASE_SCHEMA.sql` as required.
 - Styling relies solely on Tailwind utilities as required; the dashed line has 10% opacity.
 - Supabase client errors are logged to console; UI feedback could be improved.
 
