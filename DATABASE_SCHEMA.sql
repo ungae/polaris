@@ -51,3 +51,14 @@ $$;
 
 create trigger trg_user_predictions after insert or update or delete on user_predictions
     for each row execute function update_prediction_counts();
+-- -------------------------------------------------
+-- Table: comments
+-- -------------------------------------------------
+create table comments (
+  id uuid primary key default uuid_generate_v4(),
+  question_id uuid references questions(id) not null,
+  user_id uuid references users(id) not null,
+  content text not null,
+  created_at timestamp with time zone default now(),
+  parent_id uuid references comments(id)
+);
