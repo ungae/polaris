@@ -17,7 +17,7 @@ type Props = {
 export const CommentItem: React.FC<Props> = ({ comment, children }) => {
   const childComments = children ?? comment.children ?? [];
   return (
-    <div className="mb-4">
+    <div className="">
       <div className="border-l border-dashed border-white/10">
         <p className="font-medium" aria-label={`author: ${comment.author}`}>
           {comment.author}
@@ -30,7 +30,7 @@ export const CommentItem: React.FC<Props> = ({ comment, children }) => {
         </p>
       </div>
       {childComments.length > 0 && (
-        <div className="ml-4 mt-2">
+        <div className="">
           {childComments.map(child => (
             <CommentItem key={child.id} comment={child} children={child.children} />
           ))}
