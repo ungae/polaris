@@ -1,6 +1,9 @@
 import { GetServerSideProps } from "next";
 import Link from "next/link";
 import supabase from "../src/lib/supabase";
+import StarCharts from "../src/components/StarCharts";
+import UserStreak from "../src/components/UserStreak";
+import ProgressBar from "../src/components/ProgressBar";
 
 type Question = {
   id: string;
@@ -44,8 +47,8 @@ export default function Home({ questions }: Props) {
       <div style={{ position:"fixed", top:"-200px", left:"-200px", width:"600px", height:"600px", borderRadius:"50%", background:"radial-gradient(circle, rgba(108,99,255,0.12) 0%, transparent 70%)", pointerEvents:"none", zIndex:0 }} />
       <div style={{ position:"fixed", bottom:"-200px", right:"-200px", width:"500px", height:"500px", borderRadius:"50%", background:"radial-gradient(circle, rgba(83,180,199,0.1) 0%, transparent 70%)", pointerEvents:"none", zIndex:0 }} />
 
-      <div style={{ maxWidth:"900px", margin:"0 auto", padding:"60px 24px 80px", position:"relative", zIndex:1 }}>
-        {/* Header */}
+      <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6" style={{ maxWidth:"900px", margin:"0 auto", padding:"60px 24px 80px", position:"relative", zIndex:1 }}>
+        <section className="col-span-8">{/* Header */}
         <div style={{ textAlign:"center", marginBottom:"56px" }}>
           <div style={{ display:"inline-flex", alignItems:"center", gap:"8px", background:"rgba(108,99,255,0.15)", border:"1px solid rgba(108,99,255,0.35)", borderRadius:"100px", padding:"5px 18px", marginBottom:"20px" }}>
             <span style={{ fontSize:"11px", fontWeight:700, letterSpacing:"2.5px", textTransform:"uppercase", color:"#a89fff" }}>Prediction Market</span>
@@ -150,6 +153,12 @@ export default function Home({ questions }: Props) {
             <p>아직 질문이 없습니다</p>
           </div>
         )}
+      </section>
+        <aside className="col-span-4">
+          <StarCharts users={[]} />
+          <UserStreak streak={0} />
+          <ProgressBar percentage={0} />
+        </aside>
       </div>
     </main>
   );
