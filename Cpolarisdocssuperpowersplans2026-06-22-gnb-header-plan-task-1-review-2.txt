@@ -1,0 +1,20 @@
+commit bb08d0d68a1dcca28223a5baeedf77ef520b83e9
+Author: juntull2 <limmo1223@gmail.com>
+Date:   Mon Jun 22 02:34:15 2026 +0900
+
+    fix: update task 1 report commit hash
+
+diff --git a/docs/superpowers/plans/2026-06-22-gnb-header-plan-task-1-report.md b/docs/superpowers/plans/2026-06-22-gnb-header-plan-task-1-report.md
+index 5127c4f4..9dc6fd1f 100644
+--- a/docs/superpowers/plans/2026-06-22-gnb-header-plan-task-1-report.md
++++ b/docs/superpowers/plans/2026-06-22-gnb-header-plan-task-1-report.md
+@@ -24,7 +24,7 @@ All existing project tests continue to pass, confirming no regressions.
+ - The added color values are placeholders; they may need adjustment to match design specifications.
+ 
+ **Commit**
+-- Full SHA: `ceef9d15140107b229e1e70ebf1b628a9a667d87`
+-- Short SHA: `ceef9d1`
++- Full SHA: `25f3159b7078e4eeb30f1563dd182478639ee7fd`
++- Short SHA: `25f3159`
+ 
+ The task is complete.
