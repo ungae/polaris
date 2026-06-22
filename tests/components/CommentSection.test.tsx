@@ -1,6 +1,15 @@
 import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import { CommentSection } from '../../src/components/CommentSection';
+import supabase from '../../src/lib/supabase';
+
+// Mock NextAuth
+jest.mock('next-auth/react', () => ({
+  useSession: () => ({
+    data: { user: { id: 'test-user-id', name: 'Test User' } },
+    status: 'authenticated',
+  }),
+}));
 
 // Mock supabase client using Jest mock implementation
 jest.mock('../../src/lib/supabase', () => ({
