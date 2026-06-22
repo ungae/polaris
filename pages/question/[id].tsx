@@ -6,6 +6,7 @@ import { HeroQuestion } from "../../src/components/hero/HeroQuestion";
 import { PredictionStats } from "../../src/components/stats/PredictionStats";
 import { AIOracleSummary } from "../../src/components/summary/AIOracleSummary";
 import { LockedOverlay } from "../../src/components/overlay/LockedOverlay";
+import { CommentSection } from "../../src/components/CommentSection";
 import { PredictionActionBox } from "../../src/components/action/PredictionActionBox";
 import { useToast } from "../../src/components/common/Toast";
 import supabase from "../../src/lib/supabase";
@@ -156,6 +157,7 @@ export default function QuestionDetailPage({
         </div>
       </div>
       <ToastContainer />
+      <CommentSection questionId={questionId} />
     </main>
   );
 }
